@@ -38,7 +38,12 @@ def test_incomplete_coordinate_raises():
 
 def test_third_dimension_is_read_and_dropped():
     coords = [(40.5, -111.25), (40.6, -111.35)]
-    assert decode(encode_polyline(coords, precision=5, third=[10, 20])) == pytest.approx(coords)
+    decoded = decode(encode_polyline(coords, precision=5, third=[10, 20]))
+    assert len(decoded) == len(coords)
+    # pytest.approx does not accept nested sequences (pytest >= 9.2), so compare flat lists.
+    assert [v for point in decoded for v in point] == pytest.approx(
+        [v for point in coords for v in point]
+    )
 
 
 @given(

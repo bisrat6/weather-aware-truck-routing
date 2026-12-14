@@ -207,7 +207,11 @@ def test_multi_section_route_joins_without_duplicating_the_joint():
     first = section(LINE[:2], [{"offset": 0, "length": 1000, "duration": 100}])
     second = section(LINE[1:], [{"offset": 0, "length": 2000, "duration": 150}])
     route = parse_routes(payload_of([first, second]))[0]
-    assert route.coords == pytest.approx(LINE)
+    assert len(route.coords) == len(LINE)
+    # pytest.approx does not accept nested sequences (pytest >= 9.2), so compare flat lists.
+    assert [v for point in route.coords for v in point] == pytest.approx(
+        [v for point in LINE for v in point]
+    )
     assert route.distance_m == pytest.approx(3000)
     assert route.duration_s == pytest.approx(250)
     assert route.cum_dur_s[-1] == pytest.approx(250)
