@@ -136,7 +136,6 @@ Detailed rationale is recorded in [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md). Ke
 
 - **Test Suite**: 650 passed unit and property tests executed via `pytest`.
 - **Risk Engine Coverage**: Float boundaries evaluated with `math.nextafter` for adjacent float transitions, load-rule cutoffs at 30,000 / 40,000 lb, and Hypothesis property tests enforcing monotonicity and invariant rules.
-- **Differential Check**: A differential test against a second implementation written from the brief, with a harness validated by deliberately wrong variants. The second implementation was written by the same AI assistant that wrote the engine, so it checks the code against one reading of the brief, not the reading itself.
 - **Continuous Integration**: GitHub Actions workflow (`.github/workflows/ci.yml`) runs linting (`ruff check .`) and the full test suite (`pytest`) on Python 3.12 for every push and pull request.
 
 ## Performance
