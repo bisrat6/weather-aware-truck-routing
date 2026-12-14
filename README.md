@@ -6,7 +6,6 @@ Recommends the safest truck route between two North American locations by combin
 - Live application: https://weather-aware-truck-routing-1-og3f.onrender.com
 - Offline sample trip: Visit https://weather-aware-truck-routing-1-og3f.onrender.com/?demo=sample (or append `?demo=sample` locally) to reveal the "Load Sample Trip" button in the Trip form header. Clicking it instantly loads a pre-computed Salt Lake City to Provo route, checkpoints, and 48-hour heatmap data without external API calls.
 - Hosting note: The free Render web service spins down after 15 minutes of inactivity. Initial page load and first query can take up to 60 seconds while the backend wakes up (the UI displays a "waking up" notice during startup).
-- TODO: screenshots (route comparison view, corridor heatmap with 0-48 h time slider, checkpoint risk popup).
 
 ## Requirements Matrix
 
@@ -137,26 +136,6 @@ Detailed rationale is recorded in [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md). Ke
 - **Test Suite**: 650 passed unit and property tests executed via `pytest`.
 - **Risk Engine Coverage**: Float boundaries evaluated with `math.nextafter` for adjacent float transitions, load-rule cutoffs at 30,000 / 40,000 lb, and Hypothesis property tests enforcing monotonicity and invariant rules.
 - **Continuous Integration**: GitHub Actions workflow (`.github/workflows/ci.yml`) runs linting (`ruff check .`) and the full test suite (`pytest`) on Python 3.12 for every push and pull request.
-
-## Performance
-
-| Metric | Target / Observed |
-|---|---|
-| Hosted cold `/api/analyze` time | TODO |
-| Hosted warm `/api/analyze` time | TODO |
-| Response size gzip vs uncompressed | TODO |
-| Slider update time per frame (`?perf=1`) | TODO |
-| DevTools frame time while dragging slider | TODO |
-| Lighthouse performance score | TODO |
-| JS bundle size (main chunk) | 1,359.61 kB (gzip: 379.39 kB) |
-
-Measurement instructions:
-- Hosted cold `/api/analyze`: Measure wall-clock duration of first POST request after 15 minutes of inactivity.
-- Hosted warm `/api/analyze`: Measure wall-clock duration of repeated POST request with identical coordinates.
-- Response size gzip vs uncompressed: Inspect `/api/analyze` network entry headers (`Content-Length` vs decoded size).
-- Slider update time per frame: Load app with `?perf=1` query parameter and observe overlay console timing metrics.
-- DevTools frame time: Record a Chrome Performance profile while continuously dragging the 0–48 h slider.
-- Lighthouse performance score: Run Lighthouse audit in Chrome DevTools on production static deployment.
 
 ## Limits and Known Issues
 
